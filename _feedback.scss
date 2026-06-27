@@ -1,0 +1,75 @@
+@use 'variables' as v;
+
+.feedback {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid v.$border;
+  border-radius: v.$radius-lg;
+  background: v.$surface;
+  box-shadow: v.$shadow;
+
+  &__header h2,
+  &__header p {
+    margin: 0;
+  }
+
+  &__header p {
+    color: v.$muted;
+  }
+
+  &__field {
+    display: grid;
+    gap: 0.45rem;
+    font-weight: 700;
+  }
+
+  &__field span {
+    font-size: 0.95rem;
+  }
+
+  &__field input,
+  &__field textarea {
+    width: 100%;
+    border: 1px solid v.$border;
+    border-radius: v.$radius-md;
+    padding: 0.9rem 1rem;
+    font: inherit;
+    color: v.$text;
+    background: v.$surface-alt;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  &__field input:focus,
+  &__field textarea:focus {
+    outline: none;
+    border-color: v.$primary;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.16);
+  }
+
+  &__actions {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  &__actions button {
+    justify-self: start;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.85rem 1.35rem;
+    font: inherit;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, v.$primary, #1f78b4);
+    cursor: pointer;
+  }
+
+  &__actions button:hover {
+    filter: brightness(1.03);
+  }
+
+  &__actions small {
+    color: v.$muted;
+  }
+}

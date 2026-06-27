@@ -1,0 +1,64 @@
+@use 'variables' as v;
+
+.container {
+  perspective: 900px;
+  min-height: 100%;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+
+  .container:hover & {
+    transform: rotateY(180deg);
+  }
+
+  &__front,
+  &__back {
+    position: absolute;
+    inset: 0;
+    padding: 2rem;
+    border-radius: v.$radius-lg;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: #ffffff;
+    box-shadow: v.$shadow;
+    text-align: center;
+  }
+
+  &__front {
+    background: linear-gradient(135deg, v.$primary, #5dade2);
+  }
+
+  &__back {
+    background: linear-gradient(135deg, v.$primary-dark, #3f5870);
+    transform: rotateY(180deg);
+  }
+
+  &__front h2,
+  &__back h2,
+  &__front p,
+  &__back p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .card {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 560px) {
+  .card__front,
+  .card__back {
+    padding: 1.5rem;
+  }
+}

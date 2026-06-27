@@ -9,23 +9,66 @@
 
 <body>
 
-  <div class="container">
+  <main class="page">
 
-    <div class="card">
+    <section class="page__hero">
+      <p class="eyebrow">CSS Perspective</p>
+      <h1>Tarjeta 3D con layout en grid y formulario</h1>
+      <p class="page__lead">
+        El ejercicio combina perspective, transform-style y un sistema de grid para ordenar la interfaz.
+      </p>
+    </section>
 
-      <div class="card__front">
-        <h2>Frente</h2>
-        <p>Esta es la cara frontal de la tarjeta</p>
+    <section class="page__content">
+
+      <div class="container">
+
+        <div class="card" aria-label="Tarjeta 3D interactiva">
+
+          <div class="card__front">
+            <h2>Frente</h2>
+            <p>Esta es la cara frontal de la tarjeta</p>
+          </div>
+
+          <div class="card__back">
+            <h2>Reverso</h2>
+            <p>Esta es la cara trasera con efecto 3D</p>
+          </div>
+
+        </div>
+
       </div>
 
-      <div class="card__back">
-        <h2>Reverso</h2>
-        <p>Esta es la cara trasera con efecto 3D</p>
-      </div>
+      <form class="feedback" action="#" method="post">
+        <div class="feedback__header">
+          <h2>Formulario rápido</h2>
+          <p>Probá validar datos y mostrar feedback visual.</p>
+        </div>
 
-    </div>
+        <label class="feedback__field">
+          <span>Nombre</span>
+          <input type="text" name="name" placeholder="Tu nombre" required>
+        </label>
 
-  </div>
+        <label class="feedback__field">
+          <span>Email</span>
+          <input type="email" name="email" placeholder="tu@email.com" required>
+        </label>
+
+        <label class="feedback__field">
+          <span>Mensaje</span>
+          <textarea name="message" rows="4" placeholder="Escribí un comentario" required></textarea>
+        </label>
+
+        <div class="feedback__actions">
+          <button type="submit">Enviar</button>
+          <small>Todos los campos son obligatorios.</small>
+        </div>
+      </form>
+
+    </section>
+
+  </main>
 
 </body>
 </html>
